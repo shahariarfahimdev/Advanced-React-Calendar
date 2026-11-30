@@ -1,16 +1,87 @@
-# React + Vite
+# Advanced React Calendar
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive, interactive calendar built with **React, Vite, and React Router**. Browse an entire year at a glance, open a detailed month grid, and inspect individual dates.
 
-Currently, two official plugins are available:
+**Developer:** Shahariar Fahim  
+**Course:** CST 3519 — Advanced Web Client Technology, NYC College of Technology (CUNY)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Year view:** All 12 months arranged in a responsive grid, with controls to move between years.
+- **Month view:** Larger calendar layout, previous/next month navigation, and highlighted events.
+- **Day view:** Open an individual date from the calendar.
+- **Today highlighting:** The current date and month are visually distinguished.
+- **Responsive design:** Autumn-inspired colors and layouts for desktop and smaller screens.
+- **Date utilities:** Shared date-checking logic for consistent highlighting.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+> **Note:** The holiday/event labels currently cover selected dates in **2026**. They are not a comprehensive holiday database for other years.
 
-## Expanding the ESLint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- React
+- JavaScript (JSX)
+- React Router
+- Vite
+- CSS
+
+## Run Locally
+
+You will need Node.js and npm installed.
+
+```bash
+git clone https://github.com/shahariarfahimdev/Advanced-React-Calendar.git
+cd Advanced-React-Calendar
+npm install
+npm run dev
+```
+
+Open the local URL printed by Vite in your terminal (typically `http://localhost:5173/`).
+
+### Quality Checks
+
+```bash
+npm run build
+npm run lint
+```
+
+## Using the Calendar
+
+1. On the **year view**, click a month heading to open its detailed grid.
+2. Use the month navigation buttons to move between months.
+3. Click a date to open the individual **day view**.
+4. Use **Back to Calendar** or **Back to Full Calendar** to return.
+
+## Project Structure
+
+```text
+src/
+├── advanceComponents/
+│   ├── BigDay.jsx
+│   ├── BigMonth.jsx
+│   ├── BigMonth.css
+│   ├── DateUtils.js
+│   ├── Day.jsx
+│   ├── FullYear.jsx
+│   ├── FullYear.css
+│   ├── Header.jsx
+│   └── SmallMonth.jsx
+├── App.jsx
+├── main.jsx
+└── index.css
+public/
+└── date-function.js
+```
+
+## Screenshots
+
+You can add screenshots of the year and month views to this README as the project evolves.
+
+## Author
+
+**Shahariar Fahim** — Software Development student at NYC College of Technology (CUNY).
+
+GitHub: [@shahariarfahimdev](https://github.com/shahariarfahimdev)
+
+---
+
+Built as a React calendar project for CST 3519.
