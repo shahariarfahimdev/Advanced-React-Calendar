@@ -85,3 +85,9 @@ GitHub: [@shahariarfahimdev](https://github.com/shahariarfahimdev)
 ---
 
 Built as a React calendar project for CST 3519.
+
+## Portfolio navigation
+
+**Featured project · Project 4 of 27.** React calendar with reusable views and routing.
+
+[Browse projects in recommended order](https://github.com/shahariarfahimdev/ShahariarFahimDev-Studio#project-index--recommended-viewing-order).
