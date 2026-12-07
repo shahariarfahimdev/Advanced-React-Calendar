@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router-dom";
-import { isToday } from "./DateUtils.js";
+import { isToday, getNextMonth } from "./DateUtils.js";
 import "./BigMonth.css";
 
 function BigMonth() {
@@ -8,8 +8,15 @@ function BigMonth() {
 
     const monthIndex = Number(month) - 1;
 
-    const { monthData, allDays } =
-        window.generateMonthData(Number(year), monthIndex);
+    const {
+        monthData,
+        allDays,
+        totalDays,
+        firstDay
+    } = getNextMonth({
+        year: Number(year),
+        month: monthIndex
+    });
 
     const events = {
         "2026-01-01": "New Year's Day",
@@ -33,26 +40,13 @@ function BigMonth() {
 
     function monthLink(offset) {
 
-        const date = new Date(
-            Number(year),
-            monthIndex + offset,
-            1
-        );
+        const result = getNextMonth({
+            year: Number(year),
+            month: monthIndex + offset
+        });
 
-        return `/month/${date.getFullYear()}/${date.getMonth() + 1}`;
+        return `/month/${result.year}/${result.month + 1}`;
     }
-
-    const totalDays = new Date(
-        Number(year),
-        monthIndex + 1,
-        0
-    ).getDate();
-
-    const firstDay = new Date(
-        Number(year),
-        monthIndex,
-        1
-    ).getDay();
 
     const totalCells =
         Math.ceil((firstDay + totalDays) / 7) * 7;
@@ -84,16 +78,19 @@ function BigMonth() {
                             className="month-nav"
                             to={monthLink(-1)}
                             title="Previous Month"
+                            aria-label="Previous Month"
                         />
 
                         <h1>
-                            {monthData.longName} <span>{year}</span>
+                            {monthData.longName}{" "}
+                            <span>{monthData.year}</span>
                         </h1>
 
                         <Link
                             className="month-nav"
                             to={monthLink(1)}
                             title="Next Month"
+                            aria-label="Next Month"
                         />
 
                     </div>
@@ -150,8 +147,10 @@ function BigMonth() {
 
             <div className="big-dow">
 
-                {["SUN", "MON", "TUE", "WED",
-                  "THU", "FRI", "SAT"].map(day => (
+                {[
+                    "SUN", "MON", "TUE", "WED",
+                    "THU", "FRI", "SAT"
+                ].map(day => (
 
                     <div key={day}>{day}</div>
 

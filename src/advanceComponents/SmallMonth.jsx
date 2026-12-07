@@ -1,55 +1,85 @@
 import { Link } from "react-router-dom";
-import Day from "./Day.jsx";
+import { generateMonthData, isToday } from "./DateUtils.js";
 
-function SmallMonth({ year, monthIndex }) {
+function SmallMonth(props) {
 
-    const { monthData, allDays } =
-        window.generateMonthData(year, monthIndex);
+    const year = Number(
+        props.year ?? new Date().getFullYear()
+    );
 
-    const today = new Date();
+    const monthIndex = Number(
+        props.monthIndex ??
+        props.month ??
+        props.index ??
+        new Date().getMonth()
+    );
 
-    const isCurrentMonth =
-        year === today.getFullYear() &&
-        monthIndex === today.getMonth();
-
-    const monthNumber = String(
-        monthIndex + 1
-    ).padStart(2, "0");
+    const {
+        monthData,
+        allDays
+    } = generateMonthData(year, monthIndex);
 
     return (
-        <div className={`month ${isCurrentMonth ? "current-month" : ""}`}>
+        <div className="small-month month">
 
-            <Link
-                to={`/month/${year}/${monthIndex + 1}`}
-                className="mhead month-link"
+            <h2 className="month-name month-title">
+
+                <Link
+                    to={`/month/${monthData.year}/${monthData.month + 1}`}
+                >
+                    {monthData.longName}
+                </Link>
+
+            </h2>
+
+            <div
+                className="dow small-dow"
+                style={{
+                    display: "grid",
+                    gridTemplateColumns: "repeat(7, 1fr)"
+                }}
             >
 
-                <span className="mname">
-                    {monthData.longName}
-                </span>
+                {[
+                    "S", "M", "T", "W",
+                    "T", "F", "S"
+                ].map((day, index) => (
 
-                <span className="mnum">
-                    {monthNumber}
-                </span>
+                    <div key={index}>
+                        {day}
+                    </div>
 
-            </Link>
-
-            <div className="dow">
-
-                <div>S</div>
-                <div>M</div>
-                <div>T</div>
-                <div>W</div>
-                <div>T</div>
-                <div>F</div>
-                <div>S</div>
+                ))}
 
             </div>
 
-            <div className="days">
+            <div
+                className="days small-days"
+                style={{
+                    display: "grid",
+                    gridTemplateColumns: "repeat(7, 1fr)"
+                }}
+            >
 
                 {allDays.map((day, index) => (
-                    <Day key={index} data={day} />
+
+                    <div
+                        key={index}
+                        className={[
+                            "day",
+                            day?.isWeekend ? "weekend" : "",
+                            day && isToday(day.date) ? "today" : ""
+                        ].filter(Boolean).join(" ")}
+                    >
+
+                        {day && (
+                            <Link to={`/day/${day.date}`}>
+                                {day.no}
+                            </Link>
+                        )}
+
+                    </div>
+
                 ))}
 
             </div>
